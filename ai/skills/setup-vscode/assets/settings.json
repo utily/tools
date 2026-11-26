@@ -25,8 +25,6 @@
     ".*": true,
     "node_modules": true
   },
-  "cSpell.words": [
-    "authly", "cloudly", "cryptly", "flagly", "gracely", "isly", "isoly", "langly", "paramly", "persistly", "selectivly", "servly", "servly-azure", "smoothly", "tidily", "transactly", "typedly", "uply", "Utily"
-  ],
+  "cSpell.words": [],
   "ts.tsdk": "node_modules/typescript/lib"
 }

@@ -12,7 +12,8 @@
 				"preset": "conventionalcommits",
 				"releaseRules": [
 					{
-						"release": "minor"
+						"breaking": true,
+						"release": "major"
 					},
 					{
 						"type": "feat",
@@ -23,8 +24,7 @@
 						"release": "patch"
 					},
 					{
-						"breaking": true,
-						"release": "major"
+						"release": "minor"
 					}
 				],
 				"parserOpts": {

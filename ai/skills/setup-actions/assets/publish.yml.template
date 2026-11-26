@@ -21,7 +21,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: __NODE_VERSION__
+          node-version: lts/*
           package-manager-cache: false
       - name: Install dependencies
         run: npm clean-install

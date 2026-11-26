@@ -1,6 +1,10 @@
-# setup-vscode
+---
+name: setup-vscode
+description: "Configure VS Code project settings, recommended extensions, tasks, Node.js debugging, and EditorConfig."
+---
 
-**Purpose:**
+# Setup VS Code
+
 Configures a VS Code project with recommended extensions, editor settings, tasks, launch configuration, and a standard .editorconfig for consistent formatting and developer experience.
 
 ## What this skill does

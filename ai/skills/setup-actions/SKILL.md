@@ -18,11 +18,8 @@ Use this skill to replace existing CI/CD, versioning, and publishing solutions w
 
 ### 1. Resolve values
 
-- Detect the Node.js version:
-  - Read `.nvmrc` if present (strip the `v` prefix if any).
-  - Otherwise read `engines.node` from `package.json` (strip range operators).
-  - Otherwise default to `22`.
-- Compute `__NODE_VERSION__` as the detected Node.js version integer (for example, `22`).
+- Use the latest active Node.js LTS release through the `lts/*` setup-node pattern.
+- Ensure the publish workflow uses npm CLI `11.5.1` or later, which is required for trusted publishing through GitHub Actions OIDC.
 
 ### 2. Remove legacy CI, versioning, and publishing
 
@@ -40,7 +37,7 @@ Use the project's existing npm lockfile and package manager conventions:
 
 ### 4. Create semantic-release configuration and workflows
 
-Create `.github/workflows/` if it does not exist. Copy the templates from `./assets/`, replacing `__NODE_VERSION__`:
+Create `.github/workflows/` if it does not exist. Copy the templates from `./assets/`, leaving the `lts/*` Node.js version unchanged:
 
 - [releaserc.json.template](./assets/releaserc.json.template) → `.releaserc.json`
 - [ci.yml.template](./assets/ci.yml.template) → `.github/workflows/ci.yml`
@@ -62,7 +59,7 @@ Do not recreate separate bump workflows, `npm version` commands, or direct `npm 
 - Confirm `.circleci/` and CircleCI files are absent.
 - Confirm the old bump workflow is absent.
 - Confirm `semantic-release` is a development dependency.
-- Confirm the publish workflow runs only after a push to `master`, checks out full Git history, builds the package, and runs semantic-release.
+- Confirm the publish workflow runs only after a push to `master`, checks out full Git history, uses npm CLI `11.5.1` or later, builds the package, and runs semantic-release.
 - In `.github/workflows/ci.yml`:
   - remove the `lint` job if `package.json` has no `lint` script
   - remove the `build` job if `package.json` has no `build` script
