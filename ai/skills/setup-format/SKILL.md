@@ -25,7 +25,7 @@ Use this skill when the user wants a maintainable Biome setup without custom hel
      - @biomejs/biome: <latest-version>
    - Ensure scripts:
      - lint: biome format .
-     - format: biome format --write .
+     - format: biome check --write .
    - Remove ESLint/Prettier package entries from:
      - dependencies
      - devDependencies
